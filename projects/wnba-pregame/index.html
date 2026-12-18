@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>What Can You Know Before a WNBA Game? - Ava Weisheit</title>
+  <meta name="description" content="Regression analysis of 956 WNBA games using only pre-tip-off information: team strength, defensive rebounding, and missing players." />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="nav-logo" href="../../index.html">Ava Weisheit</a>
+      <ul class="nav-links">
+        <li><a href="../../index.html#about">About</a></li>
+        <li><a href="../../index.html#projects">Projects</a></li>
+        <li><a href="../../articles/index.html">Articles</a></li>
+        <li><a href="../../avocations/index.html">Avocations</a></li>
+        <li><a href="../../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="article-hero">
+    <a class="back-link" href="../../index.html#projects">← Back to portfolio</a>
+    <span class="card-meta">Fall 2026 · Exploratory Data Analysis</span>
+    <h2>What Can You Know Before a WNBA Game?</h2>
+    <p>Team strength, rebounding, and missing players.</p>
+  </div>
+
+  <div class="article-body">
+    <img src="fig5_effects_points_and_chance.png" alt="How far each factor moves a game between two equally strong teams" />
+
+    <h3>The question</h3>
+    <p>Beyond which team is better, what changes a WNBA team's chances of winning before a game even starts? Using 956 regular-season games from 2023 to 2026 and only information available before tip-off, I found that team strength decides most of it, but defensive rebounding and missing players each swing a game between two even teams about as much as home court does.</p>
+
+    <h3>Key findings</h3>
+    <ul>
+      <li>The team with the stronger season-to-date net rating won about 68% of games.</li>
+      <li>Between two equally strong teams, the home team wins about 55% of the time. That rises to 61% if it is also the better defensive rebounding team, and falls to 48% if it is missing a starter.</li>
+      <li>On the 2026 season, which the models never saw, these factors sharpened predicted chances but only changed the predicted winner in close games.</li>
+    </ul>
+
+    <h3>Approach</h3>
+    <p>I built game-level predictors from ESPN box scores (via the sportsdataverse project), fit linear regression models for the game margin and logistic regression models for win probability, trained on 2023 to 2025 and tested on 2026. I then checked the results with GAM, robust regression, and mixed models. The full analysis was written in R with Quarto.</p>
+
+    <p><a href="report.pdf" target="_blank">Read the full report (PDF)</a> · <a href="executive_summary.pdf" target="_blank">One-page executive summary (PDF)</a></p>
+
+    <h3>Skills demonstrated</h3>
+    <p>
+      <span class="tag">R</span>
+      <span class="tag">Quarto</span>
+      <span class="tag">Linear Regression</span>
+      <span class="tag">Logistic Regression</span>
+      <span class="tag">Sports Analytics</span>
+      <span class="tag">Data Visualization</span>
+    </p>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">&copy; 2026 Ava Weisheit. All rights reserved.</div>
+  </footer>
+</body>
+</html>
