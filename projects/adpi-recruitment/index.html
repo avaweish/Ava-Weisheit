@@ -25,19 +25,19 @@
 
   <div class="article-hero">
     <a class="back-link" href="../../index.html#projects">← Back to portfolio</a>
-    <span class="card-meta">2025 - 2026 · Alpha Delta Pi, Beta Alpha Chapter</span>
+    <span class="card-meta">January 2026 - 2027 · Alpha Delta Pi, Beta Alpha Chapter</span>
     <h2>Recruitment Analyst</h2>
-    <p>Analyzed recruitment data to match potential new members with current members for optimal chapter fit and engagement.</p>
+    <p>Analyzed recruitment data and built tools to standardize votes and match potential new members with recruiters.</p>
   </div>
 
   <div class="article-body">
     <img src="../../images/adpi.jpg" alt="Alpha Delta Pi recruitment" />
 
     <h3>Overview</h3>
-    <p>During the three-week recruitment period, I supported our chapter by analyzing member votes and matching potential new members to ensure the best fit. This project required balancing detailed data analysis with leadership responsibilities, including managing a recruitment team and coordinating with a chapter of over 100 members. Our goal was to make strategic, data-informed decisions that would strengthen the chapter's future.</p>
+    <p>During the three-week recruitment period in January 2026, I supported our chapter by analyzing member votes and matching potential new members to ensure the best fit. This project required balancing detailed data analysis with leadership responsibilities, including managing a recruitment team and coordinating with a chapter of over 100 members. Our goal was to make strategic, data-informed decisions that would strengthen the chapter's future.</p>
 
     <h3>My role</h3>
-    <p>I collected, cleaned, and analyzed recruitment data to standardize votes across members, ensuring fair evaluation of all candidates. I developed an R script to handle vote standardization and ranking - never done for our chapter before - identifying patterns of consistently high or low voting. Beyond data analysis, I led a recruitment team and managed communication with the full chapter and advisors, fostering respect, confidence, and comfort in a high-stakes environment.</p>
+    <p>I collected, cleaned, and analyzed recruitment data to standardize votes across members, ensuring fair evaluation of all candidates. I developed an R script to handle vote standardization and ranking - never done for our chapter before - identifying patterns of consistently high or low voting. For January 2027 recruitment, I also built a matching tool that pairs potential new members with recruiters (details below). Beyond data analysis, I led a recruitment team and managed communication with the full chapter and advisors, fostering respect, confidence, and comfort in a high-stakes environment.</p>
 
     <h3>Methodology: standardizing votes with z-scores</h3>
     <p>Raw vote totals are misleading in a recruitment context - some members rate almost everyone a 9 or 10, while others are more discerning and reserve high scores for standouts. To make every member's vote comparable, I wrote an R script that re-centers each voter's scores around their own personal average and scales them by their own personal spread (a z-score). A member who consistently scores high gets pulled toward neutral, since a high score is normal for them, while a rare high score from a more critical voter carries much more weight, since it stands out against their usual pattern.</p>
@@ -72,15 +72,22 @@ df_standardized &lt;- df %&gt;%
   ) %&gt;%
   ungroup() %&gt;%
   arrange(PNM.ID)</code></pre></div>
-    <p class="code-caption">Core standardization logic from StandardizeScores.Rmd - full script linked below.</p>
+    <p class="code-caption">Core standardization logic from StandardizeScores.Rmd - full script is on GitHub.</p>
 
     <p>The script also chains scores across multiple recruitment rounds (open invite, philanthropy, sisterhood, preference) into a single running file, labeling each round's scores separately so nothing gets overwritten as the chapter moves through the recruitment period.</p>
+
+    <h3>Matching potential new members with recruiters</h3>
+    <p>Recruiter matching used to be done completely by hand. Someone read through thousands of member comments and picked a recruiter for each potential new member, so matches were close to random and the same few recruiters kept getting suggested. I built the Recruiter Matchmaker, a single-file web app that runs entirely in the browser, so nothing is uploaded and no recruitment data leaves the computer.</p>
+    <p>For every potential new member and recruiter pair, the app scores the match using shared interests found in member comments, the conversation vibe the recruiter connects with best, picks that members made, and past conversations (a recruiter who scored her highly gets a boost so she can see her again, while others get a nudge so she meets new people). It then assigns recruiters party by party so nobody is double-booked and the workload is spread fairly, based on how much each recruiter likes recruiting. It supports each round format, including philanthropy, sisterhood, and preference, and every match can be reviewed and changed before it's saved. I also wrote a short comment template for members (conversation, interests, and who she would vibe with) so the comments give the matcher more to work with.</p>
+    <p>I built it for our January 2027 recruitment, and it was designed to be handed down so future recruitment teams can start from here instead of from scratch. Real recruitment data is confidential, so none of it is included on this site or on GitHub.</p>
 
     <h3>Skills demonstrated</h3>
     <p>
       <span class="tag">Data Cleaning</span>
       <span class="tag">R Programming</span>
       <span class="tag">Statistical Standardization</span>
+      <span class="tag">JavaScript</span>
+      <span class="tag">Tool Building</span>
       <span class="tag">Leadership</span>
       <span class="tag">Strategic Decision Making</span>
     </p>
